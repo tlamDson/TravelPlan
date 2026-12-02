@@ -20,16 +20,15 @@ function cacheDependencyPaths(yaml: string): string[] {
   lines.forEach((line, i) => {
     const m = line.match(/^(\s*)cache-dependency-path:\s*(.*)$/);
     if (!m) return;
-    const value = m[2].trim();
+    const value = (m[2] ?? "").trim();
     if (value !== "|" && value !== ">") {
       paths.push(value.replace(/^["']|["']$/g, ""));
       return;
     }
-    const keyIndent = m[1].length;
-    for (let j = i + 1; j < lines.length; j++) {
-      const next = lines[j];
+    const keyIndent = (m[1] ?? "").length;
+    for (const next of lines.slice(i + 1)) {
       if (next.trim() === "") break;
-      if (next.match(/^\s*/)![0].length <= keyIndent) break;
+      if (next.length - next.trimStart().length <= keyIndent) break;
       paths.push(next.trim());
     }
   });
