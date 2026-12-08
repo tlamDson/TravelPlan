@@ -5,6 +5,15 @@ This file and `.claude/rules/*` are loaded into **every** session, so they hold 
 @.claude/rules/git-pr.md
 @.claude/rules/tdd.md
 
+## Read before any task
+Every chat and session reads these before it edits a file or asks the repo owner; the
+orchestrator's hook refuses those until they are open. A rule that answers a question decides it:
+apply it and name it.
+- `CLAUDE.md` (this file)
+- `.claude/rules/git-pr.md`
+- `.claude/rules/tdd.md`
+- `README.md` (search it for the task's topic)
+
 ## Part 1 — Project definition
 
 **TravelPlan** is an agentic travel itinerary planner: the user creates a trip through a wizard, a worker calls Gemini to generate place intents, verifies them through Google Places/Mapbox, clusters them geographically, and builds a day-by-day itinerary.
